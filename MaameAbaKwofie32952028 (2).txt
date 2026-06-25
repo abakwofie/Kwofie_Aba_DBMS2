@@ -1,0 +1,240 @@
+Maame Aba Kwofie
+32952028
+Cohort A
+
+7.24
+MariaDB [(none)]> create database CaseStudy2;
+Query OK, 1 row affected (0.016 sec)
+
+MariaDB [(none)]> use CaseStudy2;
+Database changed
+MariaDB [CaseStudy2]> create table Department(
+    -> deptNo int primary key,
+    -> deptName varchar(50) not null,
+    -> mgrEmpNo varchar(10)
+    -> );
+Query OK, 0 rows affected (0.069 sec)
+
+MariaDB [CaseStudy2]> create table Employee(
+    -> empNo int primary key,
+    -> fName varchar(50) not null,
+    -> lName varchar(50) not null,
+    -> address varchar(100),
+    -> DOB date,
+    -> sex char(1) check (sex = 'F' or sex = 'M'),
+    -> position varchar(30) check (position = 'Manager' or position = 'Team Leader' or position = 'Analyst' or position = 'Software Developer'),
+    -> deptNo int,
+    -> foreign key (deptNo) references Department(deptNo)
+    -> );
+Query OK, 0 rows affected (0.050 sec)
+
+MariaDB [CaseStudy2]> alter table Department
+    -> add constraint mgrNo
+    -> foreign key (mgrEmpNo) references Employee(empNo);
+Query OK, 0 rows affected (0.096 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MariaDB [CaseStudy2]> create table Project(
+    -> projNo int primary key,
+    -> projName varchar(50) not null,
+    -> deptNo int,
+    -> foreign key (deptNo) references Department(deptNo)
+    -> );
+Query OK, 0 rows affected (0.049 sec)
+
+MariaDB [CaseStudy2]> create table WorksOn(
+    -> empNo int,
+    -> projNo int,
+    -> dateWorked date,
+    -> hoursWorked int check (hoursWorked >= 0 and hoursWorked <=  40),
+    -> primary key (empNo, projNo, dateWorked),
+    -> foreign key (empNo) references Employee(empNo),
+    -> foreign key (projNo) references Project(projNo)
+    -> );
+Query OK, 0 rows affected (0.043 sec)
+
+MariaDB [CaseStudy2]> insert into Department (deptNo, deptName, mgrEmpNo) values
+    -> ('D1', 'Engineering', null),
+    -> ('D2', 'Human Resources', null),
+    -> ('D3', 'Marketing', null),
+    -> ('D4', 'Finance', null),
+    -> ('D5', 'Research', null),
+    -> ('D6', 'Legal', null),
+    -> ('D7', 'Sales', null),
+    -> ('D8', 'Support', null),
+    -> ('D9', 'Operations', null),
+    -> ('D10', 'Infrastructure', null);
+Query OK, 10 rows affected (0.017 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+MariaDB [CaseStudy2]> insert into Employee (empNo, fName, lName, address, DOB, sex, position, deptNo) values
+    -> ('E1', 'Alice', 'Smith', '123 Maple St', '1985-04-12', 'F', 'Manager', 'D1'),
+    -> ('E2', 'Bob', 'Jones', '456 Oak Ave', '1990-08-23', 'M', 'Manager', 'D2'),
+    -> ('E3', 'Charlie', 'Brown', '789 Pine Rd', '1993-11-05', 'M', 'Team Leader', 'D1'),
+    -> ('E4', 'Diana', 'Prince', '101 Wonder Way', '1988-01-30', 'F', 'Manager', 'D3'),
+    -> ('E5', 'Evan', 'Wright', '202 Birch Blvd', '1995-06-15', 'M', 'Software Developer', 'D1'),
+    -> ('E6', 'Fiona', 'Gallagher', '303 Elm St', '1992-09-18', 'F', 'Analyst', 'D4'),
+    -> ('E7', 'George', 'Clark', '404 Cedar Ln', '1980-03-22', 'M', 'Manager', 'D4'),
+    -> ('E8', 'Hannah', 'Abbott', '505 Spruce St', '1994-07-07', 'F', 'Software Developer', 'D5'),
+    -> ('E9', 'Ian', 'Malcolm', '606 Dino Way', '1975-10-31', 'M', 'Manager', 'D5'),
+    -> ('E10', 'Julia', 'Roberts', '707 Hollywood Blvd', '1983-12-25', 'F', 'Manager', 'D6');
+Query OK, 10 rows affected (0.008 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+MariaDB [CaseStudy2]> update Department set mgrEmpNo = 'E1' where deptNo = 'D1';
+Query OK, 1 row affected (0.011 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [CaseStudy2]> update Department set mgrEmpNo = 'E2' where deptNo = 'D2';
+Query OK, 1 row affected (0.003 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [CaseStudy2]> update Department set mgrEmpNo = 'E4' where deptNo = 'D3';
+Query OK, 1 row affected (0.002 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [CaseStudy2]> update Department set mgrEmpNo = 'E7' where deptNo = 'D4';
+Query OK, 1 row affected (0.002 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [CaseStudy2]> update Department set mgrEmpNo = 'E9' where deptNo = 'D5';
+Query OK, 1 row affected (0.004 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [CaseStudy2]> update Department set mgrEmpNo = 'E10' where deptNo = 'D6';
+Query OK, 1 row affected (0.003 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+MariaDB [CaseStudy2]> insert into Project (projNo, projName, deptNo) values
+    -> ('SCCS', 'Safety Critical Control System', 'D1'),
+    -> ('P2', 'Alpha Engine', 'D1'),
+    -> ('P3', 'Beta API', 'D1'),
+    -> ('P4', 'Global Ad Campaign', 'D3'),
+    -> ('P5', 'Q3 Audit', 'D4'),
+    -> ('P6', 'Next-Gen Quantum', 'D5'),
+    -> ('P7', 'GDPR Compliance', 'D6'),
+    -> ('P8', 'Sales Pipeline', 'D7'),
+    -> ('P9', 'Zenith Migration', 'D8'),
+    -> ('P10', 'Cloud Lift', 'D10');
+Query OK, 10 rows affected (0.019 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+MariaDB [CaseStudy2]> insert into WorksOn (empNo, projNo, dateWorked, hoursWorked) values
+    -> ('E1', 'SCCS', '2026-06-22', 8),
+    -> ('E1', 'SCCS', '2026-06-23', 7),
+    -> ('E5', 'P2', '2026-06-22', 7),
+    -> ('E5', 'P3', '2026-06-23', 6),
+    -> ('E3', 'P2', '2026-06-22', 8),
+    -> ('E6', 'P5', '2026-06-24', 5),
+    -> ('E8', 'P6', '2026-06-22', 40),
+    -> ('E2', 'P2', '2026-06-22', 4),
+    -> ('E4', 'P4', '2026-06-24', 8),
+    -> ('E10', 'P7', '2026-06-24', 6);
+Query OK, 10 rows affected (0.019 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+7.25
+MariaDB [CaseStudy2]> create view FemaleManagedProjects as
+    -> select p.projNo, p.projName, p.deptNo
+    -> from Project p
+    -> join Department d on p.deptNo = d.deptNo
+    -> join Employee e on d.mgrEmpNo = e.empNo
+    -> where e.sex = 'F';
+Query OK, 0 rows affected (0.017 sec)
+
+MariaDB [CaseStudy2]> select * from FemaleManagedProjects order by projNo;
++--------+--------------------------------+--------+
+| projNo | projName                       | deptNo |
++--------+--------------------------------+--------+
+| P2     | Alpha Engine                   | D1     |
+| P3     | Beta API                       | D1     |
+| P4     | Global Ad Campaign             | D3     |
+| P7     | GDPR Compliance                | D6     |
+| SCCS   | Safety Critical Control System | D1     |
++--------+--------------------------------+--------+
+5 rows in set (0.026 sec)
+
+7.26
+MariaDB [CaseStudy2]> create view EmployeeProjectHours as
+    -> select e.empNo, e.fName, e.lName, p.projName, w.hoursWorked
+    -> from WorksOn w
+    -> join Employee e on w.empNo = e.empNo
+    -> join Project p on w.projNo = p.projNo;
+Query OK, 0 rows affected (0.026 sec)
+
+MariaDB [CaseStudy2]> select * from EmployeeProjectHours;
++-------+---------+-----------+--------------------------------+-------------+
+| empNo | fName   | lName     | projName                       | hoursWorked |
++-------+---------+-----------+--------------------------------+-------------+
+| E1    | Alice   | Smith     | Safety Critical Control System |           8 |
+| E1    | Alice   | Smith     | Safety Critical Control System |           7 |
+| E10   | Julia   | Roberts   | GDPR Compliance                |           6 |
+| E2    | Bob     | Jones     | Alpha Engine                   |           4 |
+| E3    | Charlie | Brown     | Alpha Engine                   |           8 |
+| E4    | Diana   | Prince    | Global Ad Campaign             |           8 |
+| E5    | Evan    | Wright    | Alpha Engine                   |           7 |
+| E5    | Evan    | Wright    | Beta API                       |           6 |
+| E6    | Fiona   | Gallagher | Q3 Audit                       |           5 |
+| E8    | Hannah  | Abbott    | Next-Gen Quantum               |          40 |
++-------+---------+-----------+--------------------------------+-------------+
+10 rows in set (0.016 sec)
+
+7.27
+MariaDB [CaseStudy2]> create view EmpProject as
+    -> select w.empNo, w.projNo, sum(w.hoursWorked) as totalHours
+    -> from Employee e, Project p, WorksOn w
+    -> where e.empNo = w.empNo and p.projNo = w.projNo
+    -> group by w.empNo, w.projNo;
+Query OK, 0 rows affected (0.016 sec)
+
+MariaDB [CaseStudy2]> select * from EmpProject;
++-------+--------+------------+
+| empNo | projNo | totalHours |
++-------+--------+------------+
+| E1    | SCCS   |         15 |
+| E10   | P7     |          6 |
+| E2    | P2     |          4 |
+| E3    | P2     |          8 |
+| E4    | P4     |          8 |
+| E5    | P2     |          7 |
+| E5    | P3     |          6 |
+| E6    | P5     |          5 |
+| E8    | P6     |         40 |
++-------+--------+------------+
+9 rows in set (0.021 sec)
+
+MariaDB [CaseStudy2]> select projNo from EmpProject where projNo = 'SCCS';
++--------+
+| projNo |
++--------+
+| SCCS   |
++--------+
+1 row in set (0.016 sec)
+
+MariaDB [CaseStudy2]> select count(projNo) from EmpProject where empNo = 'E1';
++---------------+
+| count(projNo) |
++---------------+
+|             1 |
++---------------+
+1 row in set (0.001 sec)
+
+MariaDB [CaseStudy2]> select empNo, totalHours from EmpProject group by empNo;
++-------+------------+
+| empNo | totalHours |
++-------+------------+
+| E1    |         15 |
+| E10   |          6 |
+| E2    |          4 |
+| E3    |          8 |
+| E4    |          8 |
+| E5    |          7 |
+| E6    |          5 |
+| E8    |         40 |
++-------+------------+
+8 rows in set (0.001 sec)
+
+7.28
+We maintain the materialized view by updating it whenever the Part relation changes. If an insert query is made, we check whether the new tuple satisfies partCost > 1000. If it does, we add the partNo to the view (if it isn't already there). If an update query is made, we check whether the updated tuple now satisfies partCost > 1000 or whether it no longer satisfies the condition. If a delete query is made, we check whether the deleted tuple satisfied partCost > 1000.
+However, if an update query changes causes a tuple to no longer validate the condition, the partNo can't immediately be removed. This is because a part can appear in various contracts so another tuple for the same partNo may meet the condition. In such cases, we must access the Part table to verify if another tuple satisfies the condition. This also applies to delete queries. 
+
